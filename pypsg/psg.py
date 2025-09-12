@@ -1,17 +1,16 @@
 import os
 import requests
-from pkg_resources import resource_string
+from importlib import resources
 from io import StringIO
 from collections import OrderedDict
 import re
 import time
 import numpy as np
 
-
 class PSG():
     def __init__(self, server_url='https://psg.gsfc.nasa.gov/api.php', 
-                       timeout_seconds=10, api_key=None, 
-                       default_config='resources/default.config'):
+                       timeout_seconds=10, api_key=None, parent_directory='resources',
+                       default_config='default.config'):
         self._server_url = server_url
         self._timeout_seconds = timeout_seconds
         self._api_key = api_key
@@ -19,7 +18,8 @@ class PSG():
             with open(default_config, "r") as foo:
                 self.default_config_str = foo.read()
         else:
-            self.default_config_str = resource_string(__name__, default_config).decode('utf-8')
+            self.default_config_posix = resources.files(parent_directory).joinpath(default_config)
+            self.default_config_str = self.default_config_posix.read_text()
         self.default_config = self.config_str_to_dict(self.default_config_str)
 
         print('Testing connection to PSG at {} ...'.format(self._server_url))
