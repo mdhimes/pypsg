@@ -1,5 +1,5 @@
 import os
-import requests
+# import requests
 from importlib import resources
 from io import StringIO
 from collections import OrderedDict
@@ -18,7 +18,7 @@ class PSG():
             with open(default_config, "r") as foo:
                 self.default_config_str = foo.read()
         else:
-            self.default_config_posix = resources.files('resources').joinpath('default.config')
+            self.default_config_posix = resources.as_file(default_config)
             self.default_config_str = self.default_config_posix.read_text()
         self.default_config = self.config_str_to_dict(self.default_config_str)
 
