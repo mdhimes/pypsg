@@ -7,6 +7,7 @@ import re
 import time
 import numpy as np
 
+
 class PSG():
     def __init__(self, server_url='https://psg.gsfc.nasa.gov/api.php', 
                        timeout_seconds=10, api_key=None,
@@ -19,7 +20,8 @@ class PSG():
                 self.default_config_str = foo.read()
         else:
             parent_directory = os.path.dirname(default_config)
-            self.default_config_posix = resources.files(parent_directory).joinpath(default_config)
+            file_name = os.path.basename(default_config)
+            self.default_config_posix = resources.files(parent_directory).joinpath(file_name)
             self.default_config_str = self.default_config_posix.read_text()
         self.default_config = self.config_str_to_dict(self.default_config_str)
 
