@@ -1,5 +1,5 @@
 import os
-# import requests
+import requests
 from importlib import resources
 from io import StringIO
 from collections import OrderedDict
