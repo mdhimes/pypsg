@@ -1,6 +1,6 @@
 import os
 import requests
-from pkg_resources import resource_string
+from importlib import resources
 from io import StringIO
 from collections import OrderedDict
 import re
@@ -19,7 +19,10 @@ class PSG():
             with open(default_config, "r") as foo:
                 self.default_config_str = foo.read()
         else:
-            self.default_config_str = resource_string(__name__, default_config).decode('utf-8')
+            parent_directory = os.path.dirname(default_config)
+            file_name = os.path.basename(default_config)
+            self.default_config_posix = resources.files(parent_directory).joinpath(file_name)
+            self.default_config_str = self.default_config_posix.read_text()
         self.default_config = self.config_str_to_dict(self.default_config_str)
 
         print('Testing connection to PSG at {} ...'.format(self._server_url))
